@@ -201,26 +201,199 @@ p {
 .skip-link:focus { top: 12px; }
 
 /* NAVIGATION | Clear initially, translucent brown on scroll */
-.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: var(--nav-height); color: var(--color-white); transition: background .25s, box-shadow .25s; }
-.site-header.scrolled, .site-header.menu-open { background: var(--background-nav-scroll); backdrop-filter: blur(12px); box-shadow: 0 3px 20px #39271c18; }
-.nav-shell { height: 100%; display: grid; grid-template-columns: 1fr 1fr 132px 1fr 1fr; align-items: center; justify-items: center; gap: 15px; }
-.brand { display: block; width: 115px; height: 76px; }
-.brand img { width: 100%; height: 100%; object-fit: contain; }
-.nav-link, .dropdown-toggle { color: inherit; text-decoration: none; border: 0; background: transparent; font-size: 15px; font-weight: 700; padding: 15px 4px; }
-.nav-link:hover, .dropdown-toggle:hover { color: var(--color-peach); }
-.nav-dropdown { position: relative; }
-.dropdown-toggle::after { content: ''; display: inline-block; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 0 3px 10px; }
-.dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 285px; padding: 10px; margin: 0; list-style: none; background: var(--background-dark); color: white; border-radius: var(--radius); box-shadow: var(--shadow); visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .15s; }
-.nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu, .nav-dropdown.open .dropdown-menu { visibility: visible; opacity: 1; pointer-events: auto; }
-.dropdown-menu a { display: block; padding: 12px 14px; text-decoration: none; font-size: 14px; border-radius: 4px; }
-.dropdown-menu a:hover, .dropdown-menu a:focus { background: var(--color-brown); }
-.mobile-toggle, .mobile-menu { display: none; }
+
+/* HEADER */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: var(--nav-height);
+    color: var(--color-white);
+    transition: background .25s, box-shadow .25s;
+}
+
+.site-header.scrolled,
+.site-header.menu-open {
+    background: var(--background-nav-scroll);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 20px #39271c18;
+}
+
+
+/* NAVIGATION LAYOUT */
+
+.nav-shell {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.brand {
+    display: block;
+    width: 115px;
+    height: 76px;
+}
+
+.brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+/* ALL NAVIGATION ITEMS */
+
+.nav-menu li {
+    position: relative;
+    list-style: none;
+}
+
+.nav-link,
+.dropdown-toggle {
+    color: inherit;
+    text-decoration: none;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 4px;
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+}
+
+.nav-link:hover > .dropdown-toggle,
+.dropdown-toggle:hover {
+    color: var(--color-peach);
+}
+
+
+/* DROPDOWN ARROW */
+
+.dropdown-toggle::after {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin: 0 0 3px 10px;
+}
+
+
+/* ALL DROPDOWNS ARE HIDDEN BY DEFAULT */
+
+.nav-menu .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    width: max-content;
+    padding: 10px;
+    margin: 0;
+    list-style: none;
+    background: var(--background-dark);
+    color: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    z-index: 100;
+}
+
+
+/* ONLY OPEN THE IMMEDIATE DROPDOWN */
+
+.nav-menu li.active > .dropdown {
+    display: block;
+}
+
+
+/* NESTED DROPDOWNS OPEN TO THE RIGHT */
+
+.nav-menu .dropdown .dropdown {
+    top: 0;
+    left: 100%;
+}
+
+
+/* DROPDOWN LINKS AND BUTTONS */
+
+.nav-menu .dropdown a,
+.nav-menu .dropdown .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 14px;
+    color: white;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.nav-menu .dropdown a:hover,
+.nav-menu .dropdown .dropdown-toggle:hover {
+    background: var(--color-brown);
+}
+
+
+/* NESTED DROPDOWN ARROWS POINT RIGHT */
+
+.nav-menu .dropdown .dropdown-toggle::after {
+    transform: rotate(-45deg);
+    margin: 0 0 0 15px;
+}
+
+
+/* MOBILE NAVIGATION */
+
+.mobile-toggle,
+.mobile-menu {
+    display: none;
+}
+
+@media screen and (max-width: 780px) {
+
+    .nav-menu,
+    .schedule-desktop {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .mobile-menu:not([hidden]) {
+        display: block;
+    }
+
+}
 
 /* HOME HERO | Original skyline and transparent van, no added branding */
 .hero { 
     position: relative; 
     isolation: isolate; 
-    background: #B9D5DF url('assets/chicago_skyline_img.webp') center 55% / cover no-repeat; 
+    background: #0a7aa3 url('assets/austin_skyline.png') center 55% / cover no-repeat; 
     min-height: clamp(10px, 48vw, 940px); 
     display: flex; 
     align-items: center; 

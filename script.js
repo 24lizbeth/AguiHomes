@@ -12,56 +12,172 @@ const SITE_CONFIG = {
 };
 
 /* NAVIGATION */
+
+/* NAVIGATION */
+
 const header = document.querySelector('.site-header');
 const mobileToggle = document.querySelector('.mobile-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
-const desktopDropdown = document.querySelector('.nav-dropdown');
-const desktopToggle = document.querySelector('.dropdown-toggle');
+const navbar = document.querySelector('.nav-shell');
+
+
+/* HEADER BACKGROUND ON SCROLL */
 
 function updateHeader() {
-    header.classList.toggle('scrolled', window.scrollY > 20);
-}
-
-function closeMobileMenu() {
-    mobileMenu.hidden = true;
-    mobileToggle.setAttribute('aria-expanded', 'false');
-    header.classList.remove('menu-open');
+    if (header) {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+    }
 }
 
 updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
-mobileToggle.addEventListener('click', () => {
-    const open = mobileMenu.hidden;
-    mobileMenu.hidden = !open;
-    mobileToggle.setAttribute('aria-expanded', String(open));
-    header.classList.toggle('menu-open', open);
+
+window.addEventListener('scroll', updateHeader, {
+    passive: true
 });
-mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMobileMenu);
-});
-desktopToggle.addEventListener('click', () => {
-    const open = desktopDropdown.classList.toggle('open');
-    desktopToggle.setAttribute('aria-expanded', String(open));
-});
-desktopDropdown.addEventListener('mouseenter', () => {
-    desktopToggle.setAttribute('aria-expanded', 'true');
-});
-desktopDropdown.addEventListener('mouseleave', () => {
-    desktopDropdown.classList.remove('open');
-    desktopToggle.setAttribute('aria-expanded', 'false');
-});
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-        const mobileWasOpen = !mobileMenu.hidden;
-        closeMobileMenu();
-        if (mobileWasOpen) mobileToggle.focus();
-        desktopDropdown.classList.remove('open');
-        desktopToggle.setAttribute('aria-expanded', 'false');
+
+
+/* MOBILE MENU */
+
+function closeMobileMenu() {
+    if (mobileMenu) mobileMenu.hidden = true;
+
+    if (mobileToggle) {
+        mobileToggle.setAttribute('aria-expanded', 'false');
     }
+
+    if (header) header.classList.remove('menu-open');
+}
+
+if (mobileToggle && mobileMenu) {
+
+    mobileToggle.addEventListener('click', () => {
+
+        const open = mobileMenu.hidden;
+
+        mobileMenu.hidden = !open;
+        mobileToggle.setAttribute('aria-expanded', String(open));
+
+        if (header) {
+            header.classList.toggle('menu-open', open);
+        }
+
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+}
+
+
+/* CLOSE AN INDIVIDUAL DROPDOWN */
+
+function closeMenu(menu) {
+
+    menu.classList.remove('active');
+
+    menu.querySelectorAll('.active').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    menu.querySelectorAll('.dropdown-toggle').forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
+    });
+
+}
+
+
+/* CLOSE ALL DESKTOP DROPDOWNS */
+
+function closeAllDropdowns() {
+
+    if (!navbar) return;
+
+    navbar.querySelectorAll('.nav-menu > li').forEach(item => {
+        closeMenu(item);
+    });
+
+}
+
+
+/* MULTILEVEL DROPDOWNS */
+
+if (navbar) {
+
+    navbar.addEventListener('click', event => {
+
+        const button = event.target.closest('.dropdown-toggle');
+
+        if (!button) return;
+
+        const parent = button.parentElement;
+
+        const isOpen = parent.classList.contains('active');
+
+        // Close other items at the SAME level.
+        Array.from(parent.parentElement.children).forEach(item => {
+            closeMenu(item);
+        });
+
+        // Open only the selected dropdown.
+        if (!isOpen) {
+            parent.classList.add('active');
+            button.setAttribute('aria-expanded', 'true');
+        }
+
+    });
+
+}
+
+
+/* CLOSE WHEN CLICKING OUTSIDE THE NAVIGATION */
+
+document.addEventListener('click', event => {
+
+    if (navbar && !navbar.contains(event.target)) {
+        closeAllDropdowns();
+    }
+
 });
-window.matchMedia('(min-width: 781px)').addEventListener('change', event => {
-    if (event.matches) closeMobileMenu();
+
+
+/* CLOSE WHEN PRESSING ESCAPE */
+
+document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+
+        const mobileWasOpen = mobileMenu && !mobileMenu.hidden;
+        const openButton = navbar?.querySelector(
+            '.nav-menu > li.active > .dropdown-toggle'
+        );
+
+        closeMobileMenu();
+        closeAllDropdowns();
+
+        if (mobileWasOpen && mobileToggle) {
+            mobileToggle.focus();
+        } else if (openButton) {
+            openButton.focus();
+        }
+
+    }
+
 });
+
+
+/* RESET MENUS WHEN SWITCHING SCREEN SIZES */
+
+window.matchMedia('(min-width: 781px)')
+    .addEventListener('change', event => {
+
+        closeAllDropdowns();
+
+        if (event.matches) {
+            closeMobileMenu();
+        }
+
+    });
 
 /* REVIEW AND SOCIAL LINKS | No fabricated review ratings or accounts. */
 const externalLinks = {
@@ -160,4 +276,66 @@ forms.forEach(form => {
 /* Auto-update the copyright year. */
 document.querySelectorAll('[data-year]').forEach(element => {
     element.textContent = new Date().getFullYear();
+});
+
+
+
+const navbar = document.querySelector(".navbar");
+
+// Close a menu and all its nested dropdowns
+function closeMenu(menu) {
+    menu.classList.remove("active");
+
+    menu.querySelectorAll(".active").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    menu.querySelectorAll(".dropdown-toggle").forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+    });
+}
+
+// Handle dropdown clicks
+navbar.addEventListener("click", function(event) {
+
+    const button = event.target.closest(".dropdown-toggle");
+
+    if (!button) return;
+
+    const parent = button.parentElement;
+    const isOpen = parent.classList.contains("active");
+
+    // Close other dropdowns at the same level
+    Array.from(parent.parentElement.children).forEach(item => {
+        closeMenu(item);
+    });
+
+    // Open selected dropdown
+    if (!isOpen) {
+        parent.classList.add("active");
+        button.setAttribute("aria-expanded", "true");
+    }
+
+});
+
+// Close all dropdowns when clicking outside
+document.addEventListener("click", function(event) {
+
+    if (!navbar.contains(event.target)) {
+        navbar.querySelectorAll(".nav-link").forEach(item => {
+            closeMenu(item);
+        });
+    }
+
+});
+
+// Close dropdowns when pressing Escape
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        navbar.querySelectorAll(".nav-item").forEach(item => {
+            closeMenu(item);
+        });
+    }
+
 });

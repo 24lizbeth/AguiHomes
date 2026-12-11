@@ -93,8 +93,12 @@ function closeAllDropdowns() {
 
     if (!navbar) return;
 
-    navbar.querySelectorAll('.nav-menu > li').forEach(item => {
-        closeMenu(item);
+    navbar.querySelectorAll('.active').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    navbar.querySelectorAll('.dropdown-toggle').forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
     });
 
 }
@@ -280,62 +284,5 @@ document.querySelectorAll('[data-year]').forEach(element => {
 
 
 
-const navbar = document.querySelector(".navbar");
 
-// Close a menu and all its nested dropdowns
-function closeMenu(menu) {
-    menu.classList.remove("active");
 
-    menu.querySelectorAll(".active").forEach(item => {
-        item.classList.remove("active");
-    });
-
-    menu.querySelectorAll(".dropdown-toggle").forEach(button => {
-        button.setAttribute("aria-expanded", "false");
-    });
-}
-
-// Handle dropdown clicks
-navbar.addEventListener("click", function(event) {
-
-    const button = event.target.closest(".dropdown-toggle");
-
-    if (!button) return;
-
-    const parent = button.parentElement;
-    const isOpen = parent.classList.contains("active");
-
-    // Close other dropdowns at the same level
-    Array.from(parent.parentElement.children).forEach(item => {
-        closeMenu(item);
-    });
-
-    // Open selected dropdown
-    if (!isOpen) {
-        parent.classList.add("active");
-        button.setAttribute("aria-expanded", "true");
-    }
-
-});
-
-// Close all dropdowns when clicking outside
-document.addEventListener("click", function(event) {
-
-    if (!navbar.contains(event.target)) {
-        navbar.querySelectorAll(".nav-link").forEach(item => {
-            closeMenu(item);
-        });
-    }
-
-});
-
-// Close dropdowns when pressing Escape
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-        navbar.querySelectorAll(".nav-item").forEach(item => {
-            closeMenu(item);
-        });
-    }
-
-});

@@ -364,7 +364,7 @@ color: var(--color-accnt);
 }
 /* DROPDOWN ARROW */
 
-.dropdown-toggle::after {
+button.dropdown-toggle::after {
     content: '';
     display: inline-block;
     width: 8px;
@@ -447,7 +447,7 @@ color: var(--color-accnt);
 
 /* NESTED DROPDOWN ARROWS POINT RIGHT */
 
-.nav-menu .dropdown .dropdown-toggle::after {
+.nav-menu .dropdown button.dropdown-toggle::after {
     transform: rotate(-45deg);
     margin: 0 0 0 15px;
 }

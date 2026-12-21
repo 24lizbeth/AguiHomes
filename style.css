@@ -658,14 +658,14 @@ width: 50%;
     justify-content: center;
     margin: auto;
 }
-/* ammeneties */
-.ammeneties{
+/* amenities */
+.amenities{
     display: block;
     margin-inline: 2%;
 
 
 }
-.ammeneties-box{
+.amenities-box{
     justify-content: end;
     position: sticky;
     top: 20px;    
@@ -1229,20 +1229,20 @@ width: 50%;
         object-fit: cover;
     }
 
-    .ammeneties,
-    .ammeneties-box {
+    .amenities,
+    .amenities-box {
         width: 100%;
         min-width: 0;
         margin: 0;
         position: static;
     }
 
-    .ammeneties-box ul {
+    .amenities-box ul {
         margin: 12px 0 20px;
         padding-left: 22px;
     }
 
-    .ammeneties-box h6 {
+    .amenities-box h6 {
         margin-top: 0;
     }
 
@@ -1970,7 +1970,7 @@ width: 50%;
     .neighborhood-cta .button,
     .services-cta .button,
     .tour-cta .button,
-    .ammeneties-box > .button {
+    .amenities-box > .button {
         width: 100%;
     }
 

@@ -797,7 +797,7 @@ width: 50%;
 {
     display: grid;
     border: 10px solid var(--color-border);
-    background: var(--background-light);
+    background: none;
     width: 50%;
     height: 100%;
     padding: 2%;
